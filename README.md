@@ -31,7 +31,9 @@ Nothing else. It no longer patches `getBacklinksForFile()`, indexes canvases, or
 
 | Plugin | Features | How `Backlink Cache` differs |
 | --- | --- | --- |
-| [`Advanced Metadata Cache`](https://community.obsidian.md/plugins/advanced-metadata-cache) (my plugin) | Backlink index; names, titles, headings, properties and unlinked mentions | Superseded by `Advanced Metadata Cache`; only suggests installing it and removing this plugin |
+| [`Advanced Metadata Cache`](https://community.obsidian.md/plugins/advanced-metadata-cache) (my plugin) | Backlink index; names, titles, headings, properties, unlinked mentions and more | Superseded by `Advanced Metadata Cache`: its backlink index moved there; only suggests installing it and removing this plugin |
+
+Last searched for similar plugins on 2026-11-27.
 
 ## Installation
 
