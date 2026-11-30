@@ -41,15 +41,9 @@ Do not install this plugin: install [Advanced Metadata Cache](https://community.
 
 ## Debugging
 
-By default, debug messages for this plugin are hidden.
+By default, debug messages for this plugin (id: `backlink-cache`) are hidden.
 
-To show them, run the following command in the `DevTools Console`:
-
-```js
-window.DEBUG.enable('backlink-cache');
-```
-
-For more details, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
+If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
 
 ## Changelog
 
