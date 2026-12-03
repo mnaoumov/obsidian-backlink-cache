@@ -20,6 +20,8 @@ Do not bring any of the old cache behavior back here: it belongs in `Advanced Me
 
 `successor-notice.desktop.integration.test.ts` pins both notices in a real Obsidian, using a stub successor written into the temporary vault. Obsidian counts a plugin as enabled only once it is in the saved `enabledPlugins` set, so the stub is enabled with `enablePluginAndSave`, not `enablePlugin`.
 
+The README pictures are those two notices, rewritten by `npm run capture:screenshots`. Run it again, and upload the frames to the community listing, when either notice changes.
+
 ## Invariant: the GitHub repo is never archived
 
 The plugin is retired in favour of `Advanced Metadata Cache`, but the `GitHub` repo is NOT archived, and must not be archived again. Archiving it on 2026-10-17 made the community directory archive the plugin, and on 2026-10-18 the directory's mirror bot dropped it from `obsidian-releases`' `community-plugins.json` (commit `5d9123fad`). Obsidian checks for updates against that list only, so from then on installed copies stopped receiving updates. Pushes and releases work as in any other repo.
