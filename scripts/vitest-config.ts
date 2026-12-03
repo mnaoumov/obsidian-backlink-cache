@@ -4,6 +4,13 @@ import type { TestProjectConfiguration } from 'vitest/config';
 import { defineObsidianPluginVitestConfig } from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
 
 /**
+ * The suite that writes `images/screenshots/screenshot-desktop-*.png`. It is named `*.desktop-capture.` rather
+ * than `*.desktop.` so it matches none of the standard project globs: capturing is an explicit operation
+ * (`npm run capture:screenshots`), not something every test run does.
+ */
+const DESKTOP_CAPTURE_TEST_FILES = 'src/**/*.desktop-capture.integration.test.ts';
+
+/**
  * The demo-vault button suite. It drives a real desktop Obsidian like the desktop project, but opens
  * a copy of the in-repo `demo-vault/` rather than an empty vault — hence its own `globalSetup` — and
  * needs its own suffix so the desktop project does not also collect it and open it against a vault
@@ -22,6 +29,13 @@ const DEMO_VAULT_TIMEOUT_IN_MILLISECONDS = 600_000;
 export const config = defineObsidianPluginVitestConfig({
   customProjects(context: ObsidianPluginVitestConfigContext): TestProjectConfiguration[] {
     return [
+      {
+        test: {
+          ...context.desktop,
+          include: [DESKTOP_CAPTURE_TEST_FILES],
+          name: 'capture-screenshots:desktop'
+        }
+      },
       {
         test: {
           ...context.desktop,
