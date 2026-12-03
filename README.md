@@ -7,6 +7,19 @@
 
 This plugin used to keep a backlink index for [Obsidian](https://obsidian.md/), so that `app.metadataCache.getBacklinksForFile()` answered without rescanning the vault. That cache now lives in [Advanced Metadata Cache](https://community.obsidian.md/plugins/advanced-metadata-cache), and since version 3.0.0 every part of it is gone from here.
 
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-backlink-cache/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Points you to its successor" width="600"></a>
+
+<details>
+<summary>More screenshots</summary>
+
+<a href="https://github.com/mnaoumov/obsidian-backlink-cache/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Once the successor is enabled, asks to be removed" width="600"></a>
+
+</details>
+
+<!-- markdownlint-enable MD033 -->
+
 ## Demo vault
 
 **The documentation is an interactive demo vault.** Its one feature note explains both notices and lets you bring the suggestion back.
