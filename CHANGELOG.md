@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 3.0.5
+
+This release has 1 fix and 5 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- offer only Uninstall once `Advanced Metadata Cache` is enabled
+
+### Documentation
+
+- **agents:** the successor-enabled notice offers only Uninstall
+- **readme:** show the two notices as screenshots
+- **readme:** use the standard Debugging section
+- **readme:** refresh the See also section
+- **readme:** use the plugin badge line with Obsidian downloads and minimum version
+
 ## 3.0.4
 
 This release has 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

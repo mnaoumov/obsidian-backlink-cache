@@ -1,7 +1,7 @@
 {
   "id": "backlink-cache",
   "name": "Backlink Cache",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "minAppVersion": "1.15.1",
   "description": "Points to its successor, Advanced Metadata Cache, and does nothing else.",
   "author": "mnaoumov",
