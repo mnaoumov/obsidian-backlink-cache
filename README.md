@@ -34,7 +34,7 @@ A copy of the vault ships with every release. You can access it via any of the f
 ## What it does
 
 - **It suggests installing `Advanced Metadata Cache`** while that plugin is not enabled, with a notice on load and a banner in its settings. [01 Successor suggestion](<./demo-vault/01 Successor suggestion.md>)
-- **It asks to be removed** once `Advanced Metadata Cache` is enabled, with exactly two buttons: uninstall `Backlink Cache`, or disable it. [01 Successor suggestion](<./demo-vault/01 Successor suggestion.md>)
+- **It asks to be removed** once `Advanced Metadata Cache` is enabled, with one button: uninstall `Backlink Cache`. [01 Successor suggestion](<./demo-vault/01 Successor suggestion.md>)
 
 Nothing else. It no longer patches `getBacklinksForFile()`, indexes canvases, or registers any command.
 

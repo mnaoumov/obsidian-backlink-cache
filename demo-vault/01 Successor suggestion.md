@@ -6,9 +6,9 @@
 
 **Once `Advanced Metadata Cache` is enabled**, `Backlink Cache` has nothing left to offer, so the notice asks you to remove it:
 
-> You have `Advanced Metadata Cache` installed which is a successor for `Backlink Cache`
+> `Advanced Metadata Cache` is enabled and replaces `Backlink Cache`, which no longer does anything. Uninstall it.
 >
-> **Uninstall `Backlink Cache`** | **Disable `Backlink Cache`**
+> **Uninstall**
 
 There is no "not now" on that one: staying installed beside its successor does nothing for you.
 

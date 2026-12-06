@@ -22,7 +22,7 @@ interface SuccessorEnabledComponentConstructorParams {
 
 /**
  * Once the successor is enabled, this plugin has nothing left to offer, so it asks to be removed: a notice on
- * load and a settings-tab banner, each with exactly two buttons, uninstall and disable. There is deliberately no
+ * load and a settings-tab banner, each with exactly one button, uninstall. There is deliberately no
  * decline, because staying installed beside the successor does nothing for the user.
  *
  * This is the counterpart of the successor suggestion, which covers the case where the successor is NOT enabled.
@@ -61,8 +61,8 @@ export class SuccessorEnabledComponent extends ComponentEx {
           return;
         }
 
-        // It stays until the user picks one of its two buttons: no timeout, no hiding on a stray click and no
-        // close button, because there is deliberately no decline. Both buttons unload this plugin, which hides it.
+        // It stays until the user clicks Uninstall: no timeout, no hiding on a stray click and no close button,
+        // because there is deliberately no decline. Uninstalling unloads this plugin, which hides it.
         this.pluginNoticeComponent.showNotice(
           createFragment((fragmentEl) => {
             this.renderContent(fragmentEl);
@@ -84,21 +84,17 @@ export class SuccessorEnabledComponent extends ComponentEx {
     appendCodeBlock(messageEl, this.successorPluginName);
     messageEl.appendText(' is enabled and replaces ');
     appendCodeBlock(messageEl, this.pluginName);
-    messageEl.appendText(', which no longer does anything. Uninstall it, or disable it if you want to keep the files.');
+    messageEl.appendText(', which no longer does anything. Uninstall it.');
 
-    // The labels are the bare verbs: the message right above names the plugin, and a notice is too narrow for two
-    // labels that repeat its name to share one row.
+    // Only Uninstall: the successor has already taken over everything, so keeping this plugin installed but
+    // disabled keeps nothing the user needs. The label is the bare verb, because the message right above names
+    // the plugin.
     const buttonsEl = containerEl.createDiv({ cls: 'backlink-cache-successor-enabled-buttons' });
     new ButtonComponent(buttonsEl)
       .setButtonText('Uninstall')
       .setCta()
       .onClick(convertAsyncToSync(async () => {
         await this.app.plugins.uninstallPlugin(this.pluginId);
-      }));
-    new ButtonComponent(buttonsEl)
-      .setButtonText('Disable')
-      .onClick(convertAsyncToSync(async () => {
-        await this.app.plugins.disablePluginAndSave(this.pluginId);
       }));
   }
 }

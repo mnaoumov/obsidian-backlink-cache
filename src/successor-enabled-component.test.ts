@@ -24,7 +24,6 @@ import {
 import { SuccessorEnabledComponent } from './successor-enabled-component.ts';
 
 interface PluginLifecycle {
-  readonly disablePluginAndSave: (id: string) => Promise<void>;
   readonly uninstallPlugin: (id: string) => Promise<void>;
 }
 
@@ -35,7 +34,6 @@ const SUCCESSOR_PLUGIN_NAME = 'Advanced Metadata Cache';
 
 let appMock: App;
 let app: AppOriginal;
-let disablePluginAndSave: ReturnType<typeof vi.fn<(id: string) => Promise<void>>>;
 type ShowNotice = (message: DocumentFragment | string, options?: PluginNoticeComponentShowNoticeOptions) => Notice;
 
 let showNotice: ReturnType<typeof vi.fn<ShowNotice>>;
@@ -48,9 +46,8 @@ beforeEach(() => {
     callback();
   });
   app = appMock.asOriginalType__();
-  disablePluginAndSave = vi.fn<(id: string) => Promise<void>>(() => noopAsync());
   uninstallPlugin = vi.fn<(id: string) => Promise<void>>(() => noopAsync());
-  const lifecycle: PluginLifecycle = { disablePluginAndSave, uninstallPlugin };
+  const lifecycle: PluginLifecycle = { uninstallPlugin };
   Object.assign(appMock.plugins, lifecycle);
   showNotice = vi.fn<ShowNotice>(() => strictProxy<Notice>({}));
 });
@@ -100,7 +97,7 @@ describe('SuccessorEnabledComponent', () => {
     const noticeEl = renderedNotice();
     expect(noticeEl.textContent).toContain(
       `${SUCCESSOR_PLUGIN_NAME} is enabled and replaces ${PLUGIN_NAME}, which no longer does anything.`
-        + ' Uninstall it, or disable it if you want to keep the files.'
+        + ' Uninstall it.'
     );
     expect([...noticeEl.querySelectorAll('code')].map((codeEl) => codeEl.textContent)).toEqual([
       SUCCESSOR_PLUGIN_NAME,
@@ -118,7 +115,7 @@ describe('SuccessorEnabledComponent', () => {
     }
   });
 
-  it('should keep the notice up until a button is used: no timeout, no hiding on click and no close button', async () => {
+  it('should keep the notice up until the button is used: no timeout, no hiding on click and no close button', async () => {
     enableSuccessor();
 
     await loadComponent(createComponent());
@@ -126,24 +123,15 @@ describe('SuccessorEnabledComponent', () => {
     expect(ensureNonNullable(showNotice.mock.calls[0])[1]).toEqual({ shouldHideOnClick: false, shouldShowCloseButton: false });
   });
 
-  it('should offer exactly two buttons, uninstall and disable', async () => {
+  it('should offer exactly one button, uninstall, as the call to action', async () => {
     enableSuccessor();
 
     await loadComponent(createComponent());
 
-    expect(buttons(renderedNotice()).map((buttonEl) => buttonEl.textContent)).toEqual(['Uninstall', 'Disable']);
-  });
-
-  it('should make uninstall the call to action and lay both buttons out in one row', async () => {
-    enableSuccessor();
-
-    await loadComponent(createComponent());
-
-    const [uninstallButtonEl, disableButtonEl] = buttons(renderedNotice());
-    expect(uninstallButtonEl?.classList.contains('mod-cta')).toBe(true);
-    expect(disableButtonEl?.classList.contains('mod-cta')).toBe(false);
-    expect(uninstallButtonEl?.parentElement).toBe(disableButtonEl?.parentElement);
-    expect(uninstallButtonEl?.parentElement?.classList.contains('backlink-cache-successor-enabled-buttons')).toBe(true);
+    const buttonEls = buttons(renderedNotice());
+    expect(buttonEls.map((buttonEl) => buttonEl.textContent)).toEqual(['Uninstall']);
+    expect(buttonEls[0]?.classList.contains('mod-cta')).toBe(true);
+    expect(buttonEls[0]?.parentElement?.classList.contains('backlink-cache-successor-enabled-buttons')).toBe(true);
   });
 
   it('should uninstall the plugin from the uninstall button', async () => {
@@ -154,27 +142,15 @@ describe('SuccessorEnabledComponent', () => {
     await waitForAllAsyncOperations();
 
     expect(uninstallPlugin).toHaveBeenCalledWith(PLUGIN_ID);
-    expect(disablePluginAndSave).not.toHaveBeenCalled();
   });
 
-  it('should disable the plugin from the disable button', async () => {
-    enableSuccessor();
-    await loadComponent(createComponent());
-
-    ensureNonNullable(buttons(renderedNotice())[1]).click();
-    await waitForAllAsyncOperations();
-
-    expect(disablePluginAndSave).toHaveBeenCalledWith(PLUGIN_ID);
-    expect(uninstallPlugin).not.toHaveBeenCalled();
-  });
-
-  it('should render the same message and buttons as a banner', () => {
+  it('should render the same message and button as a banner', () => {
     const containerEl = createDiv();
 
     createComponent().renderBanner(containerEl);
 
     expect(containerEl.textContent).toContain(`is enabled and replaces ${PLUGIN_NAME}`);
-    expect(buttons(containerEl)).toHaveLength(2);
+    expect(buttons(containerEl)).toHaveLength(1);
   });
 });
 

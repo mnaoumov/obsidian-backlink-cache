@@ -9,11 +9,11 @@ import {
 
 /*
  * Pins the plugin's one job in a real Obsidian: on load it points to `Advanced Metadata Cache`, and once that
- * successor is enabled it asks to be removed, with exactly an uninstall and a disable button.
+ * successor is enabled it asks to be removed, with exactly one button, uninstall.
  *
  * The successor is a stub plugin written into the temporary vault under the real id, so the test never reaches
- * the community registry. The disable button is clicked for real; the uninstall button is not, because removing
- * the plugin under test from the shared vault would take every later suite with it.
+ * the community registry. The uninstall button is not clicked, because removing the plugin under test from the
+ * shared vault would take every later suite with it.
  */
 
 const SCENARIO_TIMEOUT_IN_MS = 120_000;
@@ -25,15 +25,11 @@ interface NoticeContent {
   readonly text: string;
 }
 
-interface NoticeResult extends NoticeContent {
-  readonly isPluginEnabledAfterClick: boolean;
-}
-
 type Step = 'removeSuccessor' | 'showSuccessorEnabledNotice' | 'showSuggestionNotice';
 
-async function runStep(step: Step): Promise<NoticeResult> {
+async function runStep(step: Step): Promise<NoticeContent> {
   return await evalInObsidian({
-    async callback({ app, lib: { clickElement, waitUntil }, STEP: currentStep }): Promise<NoticeResult> {
+    async callback({ app, lib: { waitUntil }, STEP: currentStep }): Promise<NoticeContent> {
       const PLUGIN_ID = 'backlink-cache';
       const SUCCESSOR_PLUGIN_ID = 'advanced-metadata-cache';
       const WAIT_TIMEOUT_IN_MS = 5000;
@@ -84,7 +80,7 @@ async function runStep(step: Step): Promise<NoticeResult> {
           if (!app.plugins.enabledPlugins.has(PLUGIN_ID)) {
             await app.plugins.enablePluginAndSave(PLUGIN_ID);
           }
-          return { buttonTexts: [], codeTexts: [], isPluginEnabledAfterClick: true, text: '' };
+          return { buttonTexts: [], codeTexts: [], text: '' };
         }
         case 'showSuccessorEnabledNotice': {
           await app.vault.adapter.mkdir(successorFolder);
@@ -106,33 +102,12 @@ async function runStep(step: Step): Promise<NoticeResult> {
           await reloadPlugin();
 
           const noticeEl = await waitForNotice('is enabled and replaces');
-          const result = readNotice(noticeEl);
-          const disableButtonEl = [...noticeEl.querySelectorAll('button')].find((buttonEl) => buttonEl.textContent.startsWith('Disable'));
-          if (!disableButtonEl) {
-            throw new Error('The notice has no Disable button.');
-          }
-          // A notice slides in, so a click aimed at the button's centre before it settles lands beside it.
-          await waitUntil({
-            message: 'the Disable button to be hit-testable at its centre',
-            predicate: () => {
-              const rect = disableButtonEl.getBoundingClientRect();
-              const hitEl = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-              return hitEl !== null && disableButtonEl.contains(hitEl) && noticeEl.getAnimations({ subtree: true }).length === 0;
-            },
-            timeoutInMilliseconds: WAIT_TIMEOUT_IN_MS
-          });
-          await clickElement({ element: disableButtonEl });
-          await waitUntil({
-            message: 'the plugin to be disabled by its Disable button',
-            predicate: () => !app.plugins.enabledPlugins.has(PLUGIN_ID),
-            timeoutInMilliseconds: WAIT_TIMEOUT_IN_MS
-          });
-          return { ...result, isPluginEnabledAfterClick: app.plugins.enabledPlugins.has(PLUGIN_ID) };
+          return readNotice(noticeEl);
         }
         case 'showSuggestionNotice': {
           await reloadPlugin();
           const noticeEl = await waitForNotice('Advanced Metadata Cache replaced it');
-          return { ...readNotice(noticeEl), isPluginEnabledAfterClick: true };
+          return readNotice(noticeEl);
         }
         default: {
           throw new Error(`Unknown step: ${String(currentStep)}`);
@@ -162,16 +137,15 @@ describe('successor notice', () => {
     expect(result.codeTexts).toEqual(['Backlink Cache', 'Backlink Cache', 'Advanced Metadata Cache', 'Backlink Cache']);
   }, SCENARIO_TIMEOUT_IN_MS);
 
-  it('asks to be removed, with only uninstall and disable, once Advanced Metadata Cache is enabled', async () => {
+  it('asks to be removed, with only uninstall, once Advanced Metadata Cache is enabled', async () => {
     const result = await runStep('showSuccessorEnabledNotice');
 
     expect(result.text).toContain(
       'Advanced Metadata Cache is enabled and replaces Backlink Cache, which no longer does anything.'
-        + ' Uninstall it, or disable it if you want to keep the files.'
+        + ' Uninstall it.'
     );
     // The first mark is the notice's own header naming this plugin.
     expect(result.codeTexts).toEqual(['Backlink Cache', 'Advanced Metadata Cache', 'Backlink Cache']);
-    expect(result.buttonTexts).toEqual(['Uninstall', 'Disable']);
-    expect(result.isPluginEnabledAfterClick).toBe(false);
+    expect(result.buttonTexts).toEqual(['Uninstall']);
   }, SCENARIO_TIMEOUT_IN_MS);
 });
