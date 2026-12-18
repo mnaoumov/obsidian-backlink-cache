@@ -10,6 +10,11 @@ export const config: MarkdownlintCli2ConfigurationSchema = {
     // physical line, and this is what stops hard wrapping from coming back. The key has to live inside
     // `config` - the spread above replaces the whole object, so a key beside it would be silently ignored.
     'no-soft-break-in-paragraph': true,
+    // The plugin is deprecated and its README only points to its successor, `Advanced Metadata Cache`, so the
+    // four-audience skeleton is left unchecked: a Quick start would advertise what the README says to uninstall.
+    'plugin-readme-shape': {
+      requiresSkeleton: false
+    },
     'tool-name-as-code': {
       // `node` is never the Node.js binary in this repo's prose: it is a canvas node ("highlight the node"),
       // from the canvas backlinks this plugin used to index, which the shared list would otherwise wrap as a command.
