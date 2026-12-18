@@ -64,7 +64,7 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, subjectNotePath }) {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, subjectNotePath }) {
       const SETTLE_TIMEOUT_IN_MILLISECONDS = 20_000;
 
       await waitUntil({
@@ -77,8 +77,9 @@ beforeAll(async () => {
       (app.workspace.rightSplit as WorkspaceSidedock).setSize(0);
       app.workspace.rightSplit.collapse();
 
-      // The note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      // The note opens with its own `# H1`, so the inline title doubles it. Set through the harness rather than
+      // `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
 
       const leaf = app.workspace.getLeaf(false);
