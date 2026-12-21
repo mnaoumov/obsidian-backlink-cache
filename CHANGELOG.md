@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 3.0.6
+
+This release has 1 fix. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- mark the plugin deprecated in its description
+
 ## 3.0.5
 
 This release has 1 fix and 5 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
