@@ -3,7 +3,7 @@
   "name": "Backlink Cache",
   "version": "3.0.5",
   "minAppVersion": "1.15.1",
-  "description": "Points to its successor, Advanced Metadata Cache, and does nothing else.",
+  "description": "Deprecated: install Advanced Metadata Cache instead. Points to it and does nothing else.",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
   "isDesktopOnly": false,
