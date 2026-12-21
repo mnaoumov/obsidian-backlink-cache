@@ -27,6 +27,7 @@
     "lint:md": "jiti scripts/lint-md.ts",
     "lint:md:fix": "jiti scripts/lint-md-fix.ts",
     "prepare": "jiti scripts/prepare.ts",
+    "release": "jiti scripts/version.ts",
     "spellcheck": "jiti scripts/spellcheck.ts",
     "test": "jiti scripts/test.ts",
     "test:coverage": "jiti scripts/test-coverage.ts",
@@ -34,8 +35,7 @@
     "test:integration:android": "jiti scripts/test-integration-android.ts",
     "test:integration:desktop": "jiti scripts/test-integration-desktop.ts",
     "test:integration:no-app": "jiti scripts/test-integration-no-app.ts",
-    "test:watch": "jiti scripts/test-watch.ts",
-    "version": "jiti scripts/version.ts"
+    "test:watch": "jiti scripts/test-watch.ts"
   },
   "overrides": {
     "@microsoft/eslint-plugin-sdl": {
@@ -61,7 +61,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@mnaoumov/obsidian-dev-toolkit": "^16.2.0",
-    "@mnaoumov/typescript-dev-toolkit": "^15.3.0",
+    "@mnaoumov/typescript-dev-toolkit": "^15.3.1",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
     "@obsidian-typings/obsidian-public-latest": "^6.65.0",
     "@total-typescript/ts-reset": "^0.6.1",
