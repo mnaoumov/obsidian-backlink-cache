@@ -171,7 +171,7 @@ This release has 1 new feature and 1 documentation change. 4 maintenance commits
 
 ### New
 
-- \[FR\] Obsidian is adding native support to backlinks in Canvas files (#13)
+- \[FR\] Obsidian is adding native support to backlinks in Canvas files ([#13](https://github.com/mnaoumov/obsidian-backlink-cache/issues/13))
 
 ### Documentation
 
@@ -336,7 +336,7 @@ This release has maintenance changes only. 1 maintenance commit (tests, build, C
 
 ## 2.11.6
 
-- Fix performance (#10)
+- Fix performance ([#10](https://github.com/mnaoumov/obsidian-backlink-cache/issues/10))
 
 ## 2.11.5
 
@@ -372,7 +372,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Add setting shouldShowProgressBarOnLoad (#8)
+- Add setting shouldShowProgressBarOnLoad ([#8](https://github.com/mnaoumov/obsidian-backlink-cache/issues/8))
 
 ## 2.9.0
 
