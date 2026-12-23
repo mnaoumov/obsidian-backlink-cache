@@ -52,6 +52,7 @@
     "glob": "^14.0.3",
     "katex": "^0.18.2",
     "moment": "^2.31.0",
+    "parse5": "^8.1.1",
     "typescript": "$typescript"
   },
   "dependencies": {
