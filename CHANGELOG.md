@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 3.0.7
+
+This release has 2 fixes and 3 documentation changes. 7 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **notices:** set the uninstall button apart from the text
+
+### Documentation
+
+- add .env.example with every key of .env
+- **changelog:** link the renamed obsidian-advanced-link-format repository
+- **changelog:** link issue references
+
 ## 3.0.6
 
 This release has 1 fix. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
