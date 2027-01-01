@@ -44,13 +44,6 @@
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares. When it admits 0.18.2 or later the override and this entry can both go."
     },
-    "moment": {
-      "section": "overrides",
-      "why": "Clears GHSA-4p3w-j4w9-5jqw (moment path traversal via a crafted non-string locale name, >=2.29.2 <2.31.0), which also carried the advisories on obsidian 1.12.3, eslint-plugin-obsidianmd and @mnaoumov/obsidian-dev-toolkit. Reached through eslint-plugin-obsidianmd -> obsidian@1.12.3, which pins moment at the exact 2.29.4. The direct obsidian@1.14.4 already uses 2.31.0, so the override collapses the tree onto that one copy rather than adding a version; it is a minor move within 2.x. Mirrors the same override in obsidian-file-bundles.",
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/eslint-plugin-obsidianmd/node_modules/obsidian/package.json','utf8')).dependencies.moment)\"",
-      "expect": "2.29.4",
-      "manualCheck": "The check reads the exact moment pin of the obsidian copy eslint-plugin-obsidianmd brings (it declares obsidian 1.12.3 exactly). When eslint-plugin-obsidianmd moves to an obsidian whose moment is 2.31.0 or later, or that nested copy disappears and the check fails to read it, re-run `npm audit` without the override and drop both if it stays clean."
-    },
     "parse5": {
       "section": "overrides",
       "why": "Clears GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, denial of service through incorrect low-surrogate pairing, patched in 8.1.1). Reached only through dev tooling: obsidian-integration-testing 18.4 -> webdriverio -> cheerio 1.2.0 (and its parse5-htmlparser2-tree-adapter 7 and parse5-parser-stream 7), which declare parse5 ^7. Even the newest obsidian-integration-testing reaches cheerio 1.2.0, so no direct bump gets there. 8.x is ESM-only; webdriverio loads cheerio as ESM, and cheerio.load parsed a lone-surrogate document under the override.",
@@ -70,6 +63,13 @@
       "check": "node -e \"const fs=require('node:fs');for(const p of ['cheerio-select'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies['css-what'])\"",
       "expect": "^6.1.0",
       "manualCheck": "Remove the override when cheerio-select declares css-what ^8.1.0 or later. Re-run npm audit, docs:build and the integration suites."
+    },
+    "@mnaoumov/typescript-dev-toolkit": {
+      "section": "devDependencies",
+      "why": "Held on 18.1 (tilde) so the sweep does not float it to 19.0.0 (published 2026-12-31), which npm cannot resolve: @mnaoumov/obsidian-dev-toolkit 19.6.1, its newest release, peers ^15.4.0 || ^16.0.0 || ^17.0.0 || ^18.0.0.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/typescript-dev-toolkit'])\"",
+      "expect": "^15.4.0 || ^16.0.0 || ^17.0.0 || ^18.0.0",
+      "manualCheck": "Go back to a caret range once obsidian-dev-toolkit peer-accepts typescript-dev-toolkit ^19.0.0. Re-run the sweep and the gate."
     }
   }
 }
