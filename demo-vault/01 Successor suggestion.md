@@ -25,7 +25,7 @@ The plugin keeps one key in its `data.json`, and it is bookkeeping rather than a
 
 If you have already answered **Not now**, clear that answer and reload the plugin to get the notice back:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Show the successor suggestion again
 ---
